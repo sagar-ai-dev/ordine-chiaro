@@ -108,3 +108,11 @@ def test_api_saves_and_learns(tmp_path, monkeypatch):
     assert c.post("/api/orders", json={**body, "lines": [{**line, "code": "X"}]}).status_code == 422
     assert c.post("/api/orders", json={**body, "lines": [{**line, "qty": 0}]}).status_code == 422
     assert c.get("/api/orders/99").status_code == 404
+
+
+def test_grams_are_never_read_as_kilos():
+    from ordine.pipeline import OrderReader
+    reader = OrderReader()
+    for message in ("200 g parmigiano", "300 gr speck", "2 etti di speck", "parmigiano 500 grammi"):
+        assert reader.read(message)[0].status == "review", message
+    assert reader.read("2 kg parmigiano")[0].status == "ok"
