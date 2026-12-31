@@ -1,0 +1,50 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordine Chiaro</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#fbfaf6;color:#23211c}
+header{padding:22px 28px;border-bottom:1px solid #ddd8ca}h1{margin:0;font-size:24px}header p{margin:3px 0 0;color:#666052}
+main{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:32px;padding:26px 28px;max-width:1240px}
+label{display:block;font-weight:600;margin:0 0 6px}select,textarea,input{font:inherit;color:inherit;background:#fff;border:1px solid #aaa391;border-radius:6px;padding:9px;width:100%}
+textarea{min-height:230px;resize:vertical;margin-bottom:12px}#customer{margin-bottom:16px}
+button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:11px 18px;background:#a63a1e;color:#fff;cursor:pointer}button:disabled{background:#8d877a;cursor:not-allowed}
+button.link{background:none;color:#a63a1e;padding:11px 4px;text-decoration:underline}
+.row{display:grid;grid-template-columns:1fr 92px 74px 96px 110px;gap:4px 12px;align-items:center;padding:13px 0 13px 14px;border-bottom:1px solid #e3dfd2;border-left:4px solid #3c7a4e}
+.row.review{border-left-color:#c98206;background:#fff7e4}.raw{grid-column:1/-1;color:#666052;font-size:14px;overflow-wrap:anywhere}
+.why{grid-column:1/-1;color:#7d5000;font-size:14px;font-weight:600}.row button{padding:9px 8px;background:#fff;color:#23211c;border:1px solid #aaa391}
+.row.done button:not(.drop){background:#3c7a4e;color:#fff;border-color:#3c7a4e}.note{padding:11px 14px;background:#ecebe5;margin-top:10px;border-radius:6px}
+#sum{font-size:19px;font-weight:600;margin:0 0 10px}#foot{margin-top:18px}pre{white-space:pre-wrap;background:#23211c;color:#f2efe5;padding:14px;border-radius:6px;font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:18px}.row{grid-template-columns:1fr 1fr}.row>select{grid-column:1/-1}}
+</style></head><body><header><h1>Ordine Chiaro</h1><p>Dal messaggio del ristorante all'ordine pronto per il gestionale. Dati di esempio, aziende inventate.</p></header>
+<main><section><label for="customer">Cliente</label><select id="customer"></select>
+<label for="msg">Messaggio ricevuto</label><textarea id="msg" maxlength="5000"></textarea>
+<button id="read">Leggi ordine</button> <button class="link" id="next">Altro esempio</button></section>
+<section aria-live="polite"><p id="sum">Incolla un messaggio e premi "Leggi ordine".</p><div id="rows"></div>
+<div id="foot" hidden><button id="save">Conferma ordine</button></div><div id="out"></div></section></main>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const samples=[["Pizzeria Da Gino","Ciao, per domani:\n20 kg fiordilatte julienne\n6 sacchi farina 00\npelati 3 ct\n60 bottiglie acqua naturale\nlievito\nprosciuto cotto 50 kg\nconsegna prima delle 10 grazie"],
+["Pub Il Cinghiale","5 ct hamburger, 144 pz panini burger, patatine x8\n4 fusti bionda e 2 fusti rossa\n15 kg costine, anzi 20\nketchup 4"],
+["Trattoria Adige","Buonasera, parmiggiano 2,5 kg, panna 10\nprosciutto 3 kg\n15 litri olio evo\n6 casse frizzante\nIl campanello non funziona"]];
+let n=0,products=[],lines=[];
+const api=async(u,b)=>{const r=await fetch(u,b&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Dati non validi');return j};
+const sample=()=>{[$('customer').value,$('msg').value]=samples[n++%samples.length]};
+const refresh=()=>{const p=lines.filter(l=>l.status!=='note'),todo=p.filter(l=>!l.done).length;
+ $('sum').textContent=p.length?(todo?`${p.length-todo} righe pronte, ${todo} da controllare`:`${p.length} righe pronte`):'Nessun prodotto trovato';
+ $('foot').hidden=!p.length;$('save').disabled=todo>0};
+function draw(){$('rows').replaceChildren(...lines.map(l=>{
+ if(l.status==='note')return el('div','note','Nota del cliente: '+l.raw);
+ const row=el('div','row '+(l.status==='review'?'review':'')),s=el('select'),q=el('input'),u=el('span'),b=el('button','','Verifica'),x=el('button','drop','È una nota');x.onclick=()=>{l.status='note';draw()};
+ s.setAttribute('aria-label','Prodotto per '+l.raw);q.setAttribute('aria-label','Quantità per '+l.raw);
+ s.append(new Option('Scegli prodotto',''));const top=l.candidates.map(c=>c.code);
+ [...top.map(c=>products.find(p=>p.code===c)),...products.filter(p=>!top.includes(p.code))].forEach(p=>s.append(new Option(p.name,p.code)));
+ s.value=l.code||'';q.type='number';q.min=0;q.step='any';q.value=l.qty==null?'':+l.qty.toFixed(3);
+ const unit=()=>u.textContent=(products.find(p=>p.code===s.value)||{}).unit||'';unit();
+ const set=d=>{l.done=d;row.classList.toggle('done',d);row.classList.toggle('review',!d);b.textContent=d?'Pronta':'Verifica';refresh()};
+ s.onchange=()=>{l.code=s.value;l.corrected=true;unit();set(false)};q.oninput=()=>{l.qty=parseFloat(q.value);set(false)};
+ b.onclick=()=>{if(!l.code){s.focus();return}if(!(l.qty>0)){q.focus();return}if(l.reasons.some(r=>/^(Ambiguo|Prodotto non)/.test(r)))l.corrected=true;set(true)};
+ row.append(s,q,u,b,x,el('div','raw','Scritto: '+l.raw));if(l.reasons.length)row.append(el('div','why',l.reasons.join('. ')));set(l.done);return row}));refresh()}
+$('read').onclick=async()=>{$('out').replaceChildren();try{lines=(await api('/api/read',{customer:$('customer').value,message:$('msg').value})).lines;lines.forEach(l=>l.done=l.status==='ok');draw()}catch(e){$('sum').textContent=e.message}};
+$('save').onclick=async()=>{$('save').disabled=true;try{const o=await api('/api/orders',{customer:$('customer').value,message:$('msg').value,lines:lines.filter(l=>l.status!=='note').map(l=>({raw:l.raw,phrase:l.phrase,code:l.code,qty:l.qty,corrected:!!l.corrected}))});
+ $('sum').textContent=`Ordine ${o.order_id} salvato`;$('foot').hidden=true;$('rows').replaceChildren();$('out').replaceChildren(el('pre','',JSON.stringify(o,null,2)))}catch(e){$('sum').textContent=e.message;$('save').disabled=false}};
+$('next').onclick=()=>{sample();lines=[];$('rows').replaceChildren();$('out').replaceChildren();$('foot').hidden=true;$('sum').textContent='Premi "Leggi ordine".'};
+api('/api/catalog').then(c=>{products=c.products;$('customer').append(new Option('Nuovo cliente',''),...c.customers.map(x=>new Option(x,x)));sample()});
+</script></body></html>
