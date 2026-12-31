@@ -1,0 +1,17 @@
+[
+{"customer":"Pizzeria Da Gino","message":"Ciao Marco per domani: farina 00 5 sacchi, pelati 3 ct, mozzarella 25 kg","expected":{"FAR001":5,"POM001":3,"LAT001":25}},
+{"customer":"Pizzeria Da Gino","message":"prosciuto cotto 6 kg\nacqua naturale 60 bottiglie\n2 sacchi cipolla\nnduja 3 vasetti","expected":{"SAL002":6,"BEV001":5,"VER006":2,"SAL006":3}},
+{"customer":"Pizzeria Da Gino","message":"Buongiorno avrei bisogno di quaranta bufale e dieci kg di mozzarella per pizza","expected":{"LAT002":40,"LAT001":10}},
+{"customer":"Pizzeria Da Gino","message":"6 lieviti, 4 basilico, 2 latte di funghi, il pos non funziona pago in contanti","expected":{"FAR004":6,"VER005":4,"VER004":2}},
+{"customer":"Pub Il Cinghiale","message":"100 hamburger, 144 pz panini burger, 10 patatine","expected":{"CAR001":5,"PAN001":3,"VER003":10}},
+{"customer":"Pub Il Cinghiale","message":"birra bionda 5 fusti\nbirra rossa 2\ncoca 4 ct\nalette 6 buste","expected":{"BEV003":5,"BEV004":2,"BEV005":4,"CAR005":6}},
+{"customer":"Pub Il Cinghiale","message":"mi mandi 20 kg di costine e 4 kg provola, no aspetta provola 6 kg","expected":{"CAR004":20,"LAT008":6}},
+{"customer":"Pub Il Cinghiale","message":"3 cipolle, 30 litri olio frittura, wurstel 5 buste, ketchup 4","expected":{"VER007":3,"OLI002":3,"CAR003":5,"?ketchup":4}},
+{"customer":"Pub Il Cinghiale","message":"40 fusti bionda, 3 ct bun","expected":{"BEV003":40,"PAN001":3}},
+{"customer":"Trattoria Adige","message":"Salve, panna 12 pz, parmiggiano 2,5 kg, limoni 5 kg","expected":{"LAT006":12,"LAT004":2.5,"VER008":5}},
+{"customer":"Trattoria Adige","message":"6 casse frizzante\n1 sacco semola\nolio extravergine 3 latte\nchiamatemi per la fattura","expected":{"BEV002":6,"FAR003":1,"OLI001":3}},
+{"customer":"Trattoria Adige","message":"san daniele 4 kg, pollo 8 kg, guanciale","expected":{"SAL001":4,"CAR002":8,"SAL005":2}},
+{"customer":"Trattoria Adige","message":"prosciutto 3 kg, 2 kg gamberi, burro 5","expected":{"SAL001":3,"PES003":2,"LAT007":5}},
+{"customer":"","message":"10 kg prosciutto, 2 ct passata, 3 vasetti acciughe, 1 ct tovaglioli","expected":{"?prosciutto":10,"POM002":2,"PES002":3,"SEC003":1}},
+{"customer":"","message":"cipolle 4 sacchi; tonno 6 latte; datterini 9 kg; rucola 4 buste; triglie 3 kg","expected":{"?cipolle":4,"PES001":6,"POM003":3,"VER002":4,"?triglie":3}}
+]

@@ -1,0 +1,11 @@
+[
+{"customer":"Pizzeria Da Gino","message":"Ciao, mi servono 20 kg fiordilatte julienne, 6 sacchi farina 00 e 4 cartoni pelati. Grazie","expected":{"LAT001":20,"FAR001":6,"POM001":4}},
+{"customer":"Pizzeria Da Gino","message":"buongiorno\n5kg cotto\n4 kg salame picante\nbasilico 5 mazzi\nconsegna prima delle 10","expected":{"SAL002":5,"SAL004":4,"VER005":5}},
+{"customer":"Pub Il Cinghiale","message":"5 ct hamburger\n3 ct panini burger\npatatine x8\n60 lattine cola","expected":{"CAR001":5,"PAN001":3,"VER003":8,"BEV005":2.5}},
+{"customer":"Pub Il Cinghiale","message":"4 fusti bionda e 2 fusti rossa, 3 taniche olio x friggere","expected":{"BEV003":4,"BEV004":2,"OLI002":3}},
+{"customer":"Trattoria Adige","message":"Buonasera, 3 kg di parmigiano, 10 panna, acqua frizzante 72 bottiglie. Il ragazzo suoni al cancello","expected":{"LAT004":3,"LAT006":10,"BEV002":6}},
+{"customer":"Trattoria Adige","message":"8 kg petto pollo, anzi 10\n2 cipolle\n4 kg crudo","expected":{"CAR002":10,"VER007":2,"SAL001":4}},
+{"customer":"Trattoria Adige","message":"mezzo kg gorgonzola, 2 kg guancale, 15 litri olio evo","expected":{"LAT005":0.5,"SAL005":2,"OLI001":3}},
+{"customer":"Pizzeria Da Gino","message":"200 kg mozzarella julienne; 30 bufale; lievito","expected":{"LAT001":200,"LAT002":30,"FAR004":4}},
+{"customer":"Pub Il Cinghiale","message":"2 kg salmone, 15 kg costine","expected":{"?salmone":2,"CAR004":15}}
+]

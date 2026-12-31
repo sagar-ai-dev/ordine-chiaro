@@ -1,0 +1,12 @@
+[
+{"customer":"Pizzeria Da Gino","message":"Ciao! domani 7 sacchi di farina per pizza, 5 ct pelati bio e 24 bufale","expected":{"FAR001":7,"?bio":5,"LAT002":24}},
+{"customer":"Pizzeria Da Gino","message":"spianata 3 kg\nfior di latte 15 kg\n4 lieviti freschi\nbasilico 6","expected":{"SAL004":3,"LAT001":15,"FAR004":4,"VER005":6}},
+{"customer":"Pizzeria Da Gino","message":"acqua 5 casse, tonno 3 latte, gorgonzola 1,5 kg, siamo chiusi lunedì","expected":{"BEV001":5,"PES001":3,"LAT005":1.5}},
+{"customer":"Pub Il Cinghiale","message":"buns 2 ct, burger 6 ct, coca 72 lattine, 2 fusti birra rossa","expected":{"PAN001":2,"CAR001":6,"BEV005":3,"BEV004":2}},
+{"customer":"Pub Il Cinghiale","message":"Mi servono dodici kg di costine\n6 ct patate fritte\n20 litri olio x friggere\nmaionese 3","expected":{"CAR004":12,"VER003":6,"OLI002":2,"?maionese":3}},
+{"customer":"Pub Il Cinghiale","message":"birra 4 fusti, scamorza affumicata 5 kg, chicken wings 4 buste","expected":{"BEV003":4,"LAT008":5,"CAR005":4}},
+{"customer":"Trattoria Adige","message":"grana 4 kg, petti di pollo 10 kg, crudo san daniele 5 kg, 2 sacchi cipolle","expected":{"LAT004":4,"CAR002":10,"SAL001":5,"VER007":2}},
+{"customer":"Trattoria Adige","message":"panna vegetale 6\nfrizante 5 casse\n10 kg limoni\nolio 2 latte","expected":{"?panna veg":6,"BEV002":5,"VER008":10,"OLI001":2}},
+{"customer":"","message":"3 ct salsa pomodoro; 2 kg speck; olive 2 vasetti; pane senza glutine 4; 5 burrate","expected":{"POM002":3,"SAL003":2,"SEC002":2,"?glutine":4,"LAT003":5}},
+{"customer":"","message":"farina 3 sacchi, 6 kg pomodorini, 1 busta rucola, 2 vino bianco","expected":{"?farina":3,"POM003":2,"VER002":1,"?vino":2}}
+]
