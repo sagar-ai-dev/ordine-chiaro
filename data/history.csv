@@ -1,0 +1,31 @@
+customer,code,usual_qty,times
+Pizzeria Da Gino,LAT001,20,40
+Pizzeria Da Gino,FAR001,6,38
+Pizzeria Da Gino,POM001,4,35
+Pizzeria Da Gino,LAT002,30,20
+Pizzeria Da Gino,SAL002,5,30
+Pizzeria Da Gino,SAL004,4,25
+Pizzeria Da Gino,VER006,2,18
+Pizzeria Da Gino,BEV001,5,22
+Pizzeria Da Gino,FAR004,4,30
+Pizzeria Da Gino,VER005,5,25
+Pub Il Cinghiale,CAR001,5,40
+Pub Il Cinghiale,PAN001,3,40
+Pub Il Cinghiale,VER003,8,42
+Pub Il Cinghiale,OLI002,3,30
+Pub Il Cinghiale,BEV003,4,40
+Pub Il Cinghiale,BEV004,2,28
+Pub Il Cinghiale,VER007,3,20
+Pub Il Cinghiale,CAR004,15,22
+Pub Il Cinghiale,BEV005,4,30
+Pub Il Cinghiale,LAT008,4,15
+Trattoria Adige,LAT004,3,30
+Trattoria Adige,SAL001,4,25
+Trattoria Adige,OLI001,3,26
+Trattoria Adige,BEV002,6,30
+Trattoria Adige,CAR002,8,28
+Trattoria Adige,LAT006,10,27
+Trattoria Adige,VER007,2,15
+Trattoria Adige,SAL005,2,18
+Trattoria Adige,FAR003,1,10
+Trattoria Adige,VER008,5,16

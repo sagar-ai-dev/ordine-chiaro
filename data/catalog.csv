@@ -1,0 +1,50 @@
+code,name,unit,pack_size,piece,aliases
+LAT001,Mozzarella fiordilatte julienne 2,kg,1,,fiordilatte tagliata|mozzarella julienne|mozzarella per pizza
+LAT002,Mozzarella di bufala campana DOP 125g,pz,1,,bufala|bufale|mozzarella di bufala
+LAT003,Burrata 125g,pz,1,,burrate|burratine
+LAT004,Parmigiano Reggiano 24 mesi,kg,1,,parmigiano|grana|parmigiano grattugiato
+LAT005,Gorgonzola dolce,kg,1,,gorgonzola|zola
+LAT006,Panna fresca 1L,pz,1,,panna da cucina|panna liquida|panna
+LAT007,Burro panetto 1kg,pz,1,,burro
+LAT008,Provola affumicata,kg,1,,provola|scamorza affumicata
+FAR001,Farina tipo 00 sacco 25kg,sacco,25,kg,farina 00|farina pizza
+FAR002,Farina integrale sacco 25kg,sacco,25,kg,integrale
+FAR003,Semola rimacinata sacco 25kg,sacco,25,kg,semola
+FAR004,Lievito di birra fresco 500g,pz,1,,lievito
+POM001,Pomodori pelati latta 2.5kg cartone da 6,ct,6,latta,pelati|pomodoro pelato
+POM002,Passata di pomodoro 700g cartone da 12,ct,12,bottiglia,passata|salsa pomodoro
+POM003,Pomodorini datterini cassetta 3kg,cassetta,3,kg,datterini|pomodorini
+VER001,Insalata iceberg cassetta 10 pz,cassetta,10,pz,iceberg|insalata
+VER002,Rucola busta 500g,busta,1,,rucola|ruccola
+VER003,Patatine fritte surgelate 2.5kg cartone da 4,ct,4,busta,patatine|patate fritte|patatine surgelate
+VER004,Funghi champignon trifolati latta 800g,latta,1,,funghi|champignon
+VER005,Basilico fresco mazzo,mazzo,1,,basilico
+VER006,Cipolla rossa sacco 5kg,sacco,5,kg,cipolle rosse
+VER007,Cipolla dorata sacco 5kg,sacco,5,kg,cipolle dorate
+VER008,Limoni,kg,1,,limone
+SAL001,Prosciutto crudo San Daniele,kg,1,,crudo|san daniele|prosciutto crudo
+SAL002,Prosciutto cotto alta qualita,kg,1,,cotto|prosciutto cotto
+SAL003,Speck Alto Adige,kg,1,,speck
+SAL004,Salame piccante spianata,kg,1,,spianata|salame piccante|salamino piccante
+SAL005,Guanciale stagionato,kg,1,,guanciale
+SAL006,Nduja vasetto 200g,vasetto,1,,nduja
+CAR001,Hamburger di manzo 200g cartone da 20,ct,20,pz,hamburger|burger manzo|burger
+CAR002,Petto di pollo,kg,1,,pollo|petti di pollo
+CAR003,Wurstel di suino busta 1kg,busta,1,,wurstel
+CAR004,Costine di maiale,kg,1,,costine|ribs|puntine
+CAR005,Alette di pollo surgelate busta 2.5kg,busta,1,,alette|chicken wings
+PES001,Tonno in olio latta 1.7kg,latta,1,,tonno
+PES002,Acciughe filetti vasetto 600g,vasetto,1,,acciughe|alici
+PES003,Gamberi sgusciati surgelati busta 1kg,busta,1,,gamberi|gamberetti
+OLI001,Olio extravergine di oliva 5L,latta,5,l,olio evo|olio extravergine|olio oliva
+OLI002,Olio di semi per friggere 10L,tanica,10,l,olio semi|olio frittura|olio per friggere
+BEV001,Acqua naturale 75cl cassa da 12,cassa,12,bottiglia,acqua naturale|naturale
+BEV002,Acqua frizzante 75cl cassa da 12,cassa,12,bottiglia,acqua frizzante|frizzante|gassata
+BEV003,Birra bionda fusto 30L,fusto,1,,birra bionda|bionda
+BEV004,Birra rossa fusto 30L,fusto,1,,birra rossa
+BEV005,Cola lattina 33cl cartone da 24,ct,24,lattina,cola|coca
+PAN001,Panini burger sesamo cartone da 48,ct,48,pz,panini burger|pane hamburger|bun|buns
+PAN002,Pane bruschetta busta 1kg,busta,1,,bruschette|pane per bruschetta
+SEC001,Sale fino 1kg,pz,1,,sale
+SEC002,Olive taggiasche denocciolate vasetto 1kg,vasetto,1,,taggiasche|olive
+SEC003,Tovaglioli carta 38x38 cartone 1200 pz,ct,1,,tovaglioli
