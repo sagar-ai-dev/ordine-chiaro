@@ -78,6 +78,8 @@ class OrderReader:
             self._flag(line, "Il cliente ha corretto la quantità")
         if p.thousands:
             self._flag(line, f"Letto come {p.qty:g}: confermare")
+        if p.odd_unit:
+            self._flag(line, f"Unità da convertire: scritto {p.odd_unit}")
         if p.several:
             self._flag(line, "Più quantità nella stessa riga")
         return line

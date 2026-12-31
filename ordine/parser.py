@@ -18,6 +18,8 @@ THOUSANDS = re.compile(r"\d{1,3}(?:\.\d{3})+")
 _num = r"\d{1,3}(?:\.\d{3})+|(?!0\d)\d+(?:[.,]\d+)?|" + "|".join(sorted(NUMBERS, key=len, reverse=True))
 _unit = "|".join(sorted(map(re.escape, UNIT_OF), key=len, reverse=True))
 QTY = re.compile(rf"(?<![\w.,])(?:x\s*)?({_num})\s*(?:x(?=\s|$)\s*)?(?:({_unit})(?!\w))?(?![\w%])", re.I)
+# Units that no product is sold in: "200 g" must never pass as 200 kg
+SMALL_UNIT = re.compile(rf"(?<![\w.,])(?:{_num})\s*(g|gr|grammi|grammo|hg|etto|etti|ml|cl|dl|q|quintale|quintali)\b", re.I)
 FILLER = re.compile(r"\b(ciao|buongiorno|buonasera|salve|grazie( mille)?|per favore|mi (mandi|porti|servono|serve|mandate)"
                     r"|ci (servono|serve|mandate)|vorrei|avrei bisogno|aggiungi|anche|poi|ordine|per domani|domani|di|del|della"
                     r"|dei|delle|solit[aoie]|come sempre|circa|e)\b", re.I)
@@ -33,6 +35,7 @@ class ParsedLine:
     corrected: bool = False   # the customer changed their mind inside the line
     several: bool = False     # more than one quantity and no correction word
     thousands: bool = False   # written like 1.000, which some people use for 1 kg
+    odd_unit: str | None = None   # a unit such as grams, which no product is sold in
 
 
 def _value(token: str) -> float:
@@ -62,11 +65,12 @@ def parse_line(raw: str) -> ParsedLine:
     chosen = found[-1] if corrected else (found[0] if found else None)
     qty = _value(chosen.group(1)) if chosen else None
     unit = next((UNIT_OF[m.group(2).lower()] for m in ([chosen] + found if chosen else []) if m.group(2)), None)
+    odd = None if chosen and chosen.group(2) else SMALL_UNIT.search(raw)
     text = CORRECTION.sub(" ", FILLER.sub(" ", QTY.sub(" ", raw)))
     text = re.sub(r"[^\w\s']", " ", text)
     return ParsedLine(raw, re.sub(r"\s+", " ", text).strip().lower(), qty, unit, corrected,
                       len(found) > 1 and not corrected,
-                      bool(chosen and THOUSANDS.fullmatch(chosen.group(1))))
+                      bool(chosen and THOUSANDS.fullmatch(chosen.group(1))), odd.group(1).lower() if odd else None)
 
 
 def parse_message(message: str) -> list[ParsedLine]:
